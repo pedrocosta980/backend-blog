@@ -1,4 +1,6 @@
-# Backend do meu site
+# Backend 
+
+
 
 ### 🎩Tecnologias usadas
 
@@ -14,10 +16,12 @@
 ### 🛠 Estrutura do projeto
 
 
-1. Routas (Entrada e validação de dados)
+1. Rotas (Entrada e validação de dados)
 2. Controllers(Pré-lógica e tratamento do retorno do service)
 3. Services (Tratamento da lógica, tanto de cadastro quanto de négocio)
 4. Repository (Conexão com o banco de dados, facilita muito a troca de banco de dados)
 5. Utils (funções usadas em muitas partes do código)
+
+🧩Logica do aplicativo
 
 

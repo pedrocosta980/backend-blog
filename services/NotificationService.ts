@@ -18,7 +18,6 @@ class NotificationService{
       userId,
       message: message
     });
-    
   }
   async createNotification(userId: string, message: string): Promise<Notification>{
     return await NotificationRepository.create({ userId, message });
