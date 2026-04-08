@@ -6,8 +6,8 @@ class CommentService{
     const comments = await CommentRepository.all({ limit, cursor });
     return comments;
   }
-  async find({ postId, userId }: { postId: string, userId: string }){
-    const comment = await CommentRepository.find({ postId, userId });
+  async find(where: { postId: string | "", userId: string | "", id: string | "" }){
+    const comment = await CommentRepository.find(where);
     return comment;
   }
   async create({ content, postId, userId }: { content: string, postId: string, userId: string }){
