@@ -24,4 +24,9 @@
 
 🧩Logica do aplicativo
 
+Fazer algo semelhante a um blog, onde há posts e comentários
+Se houver algum comentário em sua postagem, você recebe uma notificação do sistema
+Deixando claro quem enviou o comentário e ao clicar, você é direcionado a postagem com o comentário
+
+# 📍 Front-end em desenvolvimento 
 
