@@ -24,6 +24,7 @@ export default async function PostRoutes(app: FastifyTypedInstance){
       tags: ["Posts"]
     }
   }, PostController.find);
+  
   app.post("/", {
     schema: {
       body: z.object({
@@ -34,6 +35,7 @@ export default async function PostRoutes(app: FastifyTypedInstance){
       tags: ["Posts"]
     }
   }, PostController.create);
+
   app.put("/:id", {
     schema: {
       querystring: z.object({
@@ -46,6 +48,7 @@ export default async function PostRoutes(app: FastifyTypedInstance){
       tags: ["Posts"]
     }
   }, PostController.update)
+
   app.delete("/:id", {
     schema: {
       querystring: z.object({

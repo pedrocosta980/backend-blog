@@ -28,7 +28,7 @@ app.register(fastifyCors, {
 app.register(fastifySwagger, {
   openapi: {
     info: {
-      title: "Webhook Inspector API",
+      title: "API documentation",
       description: "API for capturing and inspecting webhook requests",
       version: "1.0.0"
     },

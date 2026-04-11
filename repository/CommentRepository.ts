@@ -10,13 +10,8 @@ class CommentRepository{
     });
   }
 
-  async find(where: { postId?: string, userId?: string, id?: string }){
-    const query: any = {};
-    if(where.id) query.id = where.id
-    if(where.postId) query.postId = where.postId;
-    if(where.userId) query.userId = where.userId;
-    
-    return await prisma.comment.findMany({ where: query });
+  async find(where: any){
+    return await prisma.comment.findMany({ where: where });
   }
 
   async update(id: string, content: string){

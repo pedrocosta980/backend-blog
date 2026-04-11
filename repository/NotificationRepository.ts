@@ -9,15 +9,13 @@ type Notification = {
   updatedAt: Date
 }
 
+
 class NotificationRepository{
-  async create(
-    {userId, message}: 
-    {userId: string; message: string}
-  ): Promise<Notification>{
+  async create({userId, message}: {userId: string, message: string}): Promise<Notification>{
     return await prisma.notification.create({
-      data:{
+      data: {
         userId,
-        message
+        message,
       }
     })
   }

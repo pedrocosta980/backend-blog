@@ -5,7 +5,7 @@ import z from "zod";
 import CommentController from "../../controllers/CommentController.js";
 
 export default async function CommentRoutes(app: FastifyTypedInstance){
-  app.get("/comments", {
+  app.get("/", {
     schema: {
       queryString: z.object({
         limit: z.number().optional(),
@@ -15,7 +15,7 @@ export default async function CommentRoutes(app: FastifyTypedInstance){
     }
   }, CommentController.all);
 
-  app.get("/comments/", {
+  app.get("/get", {
     schema:{
       querystring: z.object({
         id: z.string().optional(),
@@ -26,7 +26,7 @@ export default async function CommentRoutes(app: FastifyTypedInstance){
     }
   }, CommentController.find)
 
-  app.post("/comments", {
+  app.post("/", {
     schema: {
       tags: ["Comments"],
       body: z.object({
@@ -37,7 +37,7 @@ export default async function CommentRoutes(app: FastifyTypedInstance){
     }
   }, CommentController.create)
 
-  app.put("/comments/:id", {
+  app.put("/:id", {
     schema: {
       params: z.object({
         id: z.string()
@@ -49,7 +49,7 @@ export default async function CommentRoutes(app: FastifyTypedInstance){
     }
   }, CommentController.update)
 
-  app.delete("/comments/:id", {
+  app.delete("/:id", {
     schema: {
       params: z.object({
         id: z.string()

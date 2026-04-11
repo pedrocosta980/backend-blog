@@ -16,15 +16,17 @@ class NotificationService{
 
     await notifications.add("notification", {
       userId,
-      message: message
+      message: message,
     });
   }
   async createNotification(userId: string, message: string): Promise<Notification>{
     return await NotificationRepository.create({ userId, message });
   }
+
   async deleteNotification(notificationId: string): Promise<Notification>{
     return await NotificationRepository.deleteNotification(notificationId);
   }
+  
   async readAllNotifications(userId: string): Promise<void>{
     await NotificationRepository.updateMany({ userId }, { read: true });
   }
