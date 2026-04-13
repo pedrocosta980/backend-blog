@@ -35,15 +35,15 @@ app.register(fastifySwagger, {
   },
   transform: jsonSchemaTransform
 })
+
 app.setErrorHandler((error: Error, _, reply) => {
   reply.status(500).send({ message: error.message });
 });
+
 app.register(setupWebsocket)
 app.register(routes, { prefix: "/api"})
 
 app.register(ScalaApiReference, { routePrefix: "/docs"});
-
-
 
 app.listen({ port: 3333, host: "0.0.0.0" }).then(() => {
 	console.log("👍👍👌 HTTP server running on http://localhost:3333");

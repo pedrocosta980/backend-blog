@@ -3,11 +3,17 @@ import type {
   FastifyTypedInstance
 } from "@/type.js";
 import z from "zod";
-import AuthController from "../../controllers/AuthController.js";
-import RefreshTokenController from "../../controllers/RefreshTokenController.js";
+import AuthController from "@controllers/AuthController.js";
+import RefreshTokenController from "@controllers/RefreshTokenController.js";
 
 export default async function AuthRoutes(app: FastifyTypedInstance){
   app.post("/login",{
+    config: {
+      rateLimit: {
+        max: 5,
+        timeWindow: "1 minute"
+      }
+    },
     schema: {
       tags: ["auth"],
       description: "Log in",
@@ -19,6 +25,12 @@ export default async function AuthRoutes(app: FastifyTypedInstance){
   }, AuthController.login);
 
   app.post("/register",{
+    config: {
+      rateLimit: {
+        max: 5,
+        timeWindow: "1 minute"
+      }
+    },
     schema: {
       tags: ["auth"],
       description: "Register",
@@ -31,6 +43,12 @@ export default async function AuthRoutes(app: FastifyTypedInstance){
   }, AuthController.register);
 
   app.post("/refresh",{
+    config: {
+      rateLimit: {
+        max: 5,
+        timeWindow: "5 minute"
+      }
+    },
     schema: {
       tags: ["auth"],
       description: "Refresh token",

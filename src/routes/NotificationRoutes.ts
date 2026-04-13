@@ -3,7 +3,7 @@ import type {
   FastifyTypedInstance
 } from "@/type.js";
 import z from "zod";
-import NotificationController from "../../controllers/NotificationController.js";
+import NotificationController from "@controllers/NotificationController.js";
 
 export default async function NotificationRoutes(app: FastifyTypedInstance){
   app.post("/notifications", {

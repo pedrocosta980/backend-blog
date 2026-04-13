@@ -3,7 +3,7 @@ import type {
   FastifyTypedInstance
 } from "@/type.js";
 import z from "zod";
-import PostController from "../../controllers/PostController.js";
+import PostController from "@controllers/PostController.js";
 
 export default async function PostRoutes(app: FastifyTypedInstance){
   app.get("/", {

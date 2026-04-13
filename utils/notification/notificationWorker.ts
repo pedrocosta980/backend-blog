@@ -12,7 +12,6 @@ export default ()=>{
   worker.run();
   console.log("Worker running...")
   worker.on('error', err => {
-    // log the error
     console.error(err);
   });
 };

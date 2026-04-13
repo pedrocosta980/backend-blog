@@ -2,7 +2,7 @@ import type {
   FastifyTypedInstance
 } from "@/type.js";
 import z from "zod";
-import CommentController from "../../controllers/CommentController.js";
+import CommentController from "@controllers/CommentController.js";
 
 export default async function CommentRoutes(app: FastifyTypedInstance){
   app.get("/", {
